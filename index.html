@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>340 Days (三百四十天) — Official Site | xingyulaixin.cn</title>
+  <meta name="description" content="340 Days (三百四十天) is a narrative-driven desktop game and interactive memory lab (XingyuSteam). Official site: https://xingyulaixin.cn" />
+  <link rel="canonical" href="https://xingyulaixin.cn/" />
+  <meta property="og:title" content="340 Days (三百四十天) — Official Site" />
+  <meta property="og:description" content="He waited 340 days in Ward 7 and refused to forget. Single-player narrative game for Steam with an optional AI memory continuity lab." />
+  <meta property="og:url" content="https://xingyulaixin.cn/" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name" data-i18n="brandName">340 Days</span>
+        <span class="brand-tag">xingyulaixin.cn</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#demo" data-i18n="navDemo">Memory Demo</a>
+        <a href="#architecture" data-i18n="navArch">Build &amp; Tech</a>
+        <a href="#milestones" data-i18n="navMilestones">Roadmap</a>
+        <a href="#privacy" data-i18n="navPrivacy">Privacy &amp; Contact</a>
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Interactive Memory Continuity Letter Card -->
+    <section class="hero" id="demo">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status-line">
+            <span class="status-dot"></span>
+            <span data-i18n="statusText">Steam Desktop Prototype · Playable Full-Story Slice (zh-CN / en-US)</span>
+          </p>
+          <h1 data-i18n="heroTitle">340 days in Ward 7—and he remembers more than you think.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            340 Days (三百四十天, repo: XingyuSteam) is an independent narrative desktop game centered on a single lead character, Li Zhiyu. Version 1.0 launches with a full hand-authored story and three endings, backed by an isolated AI memory &amp; relationship research backend for future optional interactive modes.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#architecture" class="btn-primary" data-i18n="ctaArch">Explore build &amp; architecture</a>
+            <a href="#contact" class="btn-outline" data-i18n="ctaContact">Official contact</a>
+          </div>
+
+          <dl class="fact-strip">
+            <div>
+              <dt data-i18n="factClientLabel">1.0 Release Form</dt>
+              <dd data-i18n="factClientVal">Unity Desktop + Free Demo</dd>
+            </div>
+            <div>
+              <dt data-i18n="factEngineLabel">Story Scope</dt>
+              <dd data-i18n="factEngineVal">Prologue + 5 Chapters · 3 Endings</dd>
+            </div>
+            <div>
+              <dt data-i18n="factStageLabel">Optional AI Lab</dt>
+              <dd data-i18n="factStageVal">Memory CRUD · Emotion Decay</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Signature Ivory Letter Card: Interactive Memory Continuity Demo -->
+        <aside class="letter-card" aria-label="Interactive Memory Continuity Demonstration">
+          <div class="letter-head">
+            <div>
+              <p class="letter-eyebrow" data-i18n="demoEyebrow">AI Memory Lab · Synthetic Regression Case</p>
+              <h2 data-i18n="demoTitle">Revised Promise Recall Test</h2>
+            </div>
+            <span class="wax-seal" aria-hidden="true">信</span>
+          </div>
+
+          <div class="step-switcher" role="tablist">
+            <button type="button" class="step-tab active" data-step="1" data-i18n="step1Btn">1. Initial plan</button>
+            <button type="button" class="step-tab" data-step="2" data-i18n="step2Btn">2. Player revises</button>
+            <button type="button" class="step-tab" data-step="3" data-i18n="step3Btn">3. Next chapter recall</button>
+          </div>
+
+          <div class="letter-body" id="demo-body"></div>
+
+          <div class="memory-ledger" id="demo-ledger"></div>
+
+          <div class="letter-foot">
+            <button type="button" class="letter-action" id="btn-demo-next" data-i18n="demoNextBtn">Advance to revision →</button>
+            <span class="letter-note" data-i18n="demoNote">Scripted example with fictional dialogue. No live AI requests.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Build & Technical Architecture -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="archTitle">Narrative craftsmanship paired with a verifiable memory backend</h2>
+          <p data-i18n="archSub">
+            The 1.0 Steam experience prioritizes authored pacing and tactile first-person interactions, while the isolated server stack benchmarks long-term AI memory continuity for upcoming optional modes.
+          </p>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-item">
+            <h3 data-i18n="arch1Title">Unity Single-Client Story Slice</h3>
+            <p data-i18n="arch1Desc">
+              Playable end-to-end skeleton covering Prologue + Chapters 1–5 + Endings A/B/C (704 authored beats), save/load, dialogue history, reduced-motion accessibility, and three tactile first-person hold interactions.
+            </p>
+          </article>
+
+          <article class="arch-item">
+            <h3 data-i18n="arch2Title">Consent-First Memory &amp; Emotion Engine</h3>
+            <p data-i18n="arch2Desc">
+              Retained FastAPI + Node Gateway modules implement structured Memory CRUD with explicit player consent switches, multi-stage Relationship tracking, and time-aware Emotion decay for future optional AI companion modes.
+            </p>
+          </article>
+
+          <article class="arch-item">
+            <h3 data-i18n="arch3Title">Steam Isolation &amp; Model Benchmarks</h3>
+            <p data-i18n="arch3Desc">The prototype includes Steam ticket validation code. We plan to use fictional conversations to compare recall, contradictions, response time and cost.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Engineering Roadmap -->
+    <section class="section section-alt" id="milestones">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="mileTitle">Development roadmap</h2>
+          <p data-i18n="mileSub">The game is in development. Release artwork and Steam integration are still in progress.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="tl-done">
+            <div class="tl-meta">M0 – M1 · <span data-i18n="statusDone">Implemented</span></div>
+            <h3 data-i18n="m3Title">Unity Stage, Full Story Skeleton &amp; 3 Endings</h3>
+            <p data-i18n="m3Desc">704-beat playable slice (Prologue + Ch1–Ch5 + A/B/C endings), three first-person hold interactions, save/history/settings, and Steam ticket auth code.</p>
+          </li>
+          <li class="tl-done">
+            <div class="tl-meta">M3 – M5 · <span data-i18n="statusDone">Implemented</span></div>
+            <h3 data-i18n="m5Title">Isolated Gateway, Moderation &amp; Character Profile</h3>
+            <p data-i18n="m5Desc">Tauri/Node Gateway security hardening, JWT refresh flow, Li Zhiyu character bible, and OpenAI-compatible LLM proxy reserved for optional AI modes.</p>
+          </li>
+          <li class="tl-active">
+            <div class="tl-meta">M6 · <span data-i18n="statusActive">Active Development</span></div>
+            <h3 data-i18n="m6Title">Artwork and memory test design</h3>
+            <p data-i18n="m6Desc">Preparing release artwork and designing tests for an optional memory mode. The first release uses scripted dialogue.</p>
+          </li>
+          <li class="tl-planned">
+            <div class="tl-meta">Release 1.0 · <span data-i18n="statusPlanned">Planned</span></div>
+            <h3 data-i18n="m7Title">Global Bilingual Free Demo &amp; Steam Store Launch</h3>
+            <p data-i18n="m7Desc">Simultaneous Simplified Chinese and English launch on Steam (Prologue + Ch1 free demo alongside full 1.0 release).</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Privacy, Compliance & Contact -->
+    <section class="section" id="privacy">
+      <div class="container two-col" id="contact">
+        <div class="panel">
+          <h2 data-i18n="privTitle">Privacy &amp; Asset Integrity</h2>
+          <ul class="clean-list">
+            <li data-i18n="priv1">Release builds enforce automated scanning so internal AI placeholder art is never shipped in public store packages.</li>
+            <li data-i18n="priv2">Optional AI memory benchmarks run strictly on synthetic dialogues — never private user chats or unauthorized third-party materials.</li>
+            <li data-i18n="priv3">Explicit player consent controls govern any stored narrative memory, with clear labeling whenever AI features are enabled.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2 data-i18n="contactTitle">Official Domain &amp; Contact</h2>
+          <p class="contact-desc" data-i18n="contactDesc">
+            Official project site for 340 Days (XingyuSteam), developed independently by Hesper AI Builder. For technical verification, press, or collaboration:
+          </p>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span data-i18n="labelDomain">Official Website</span>
+              <a href="https://xingyulaixin.cn/" rel="noopener noreferrer">xingyulaixin.cn</a>
+            </div>
+            <div class="contact-row" hidden>
+              <span data-i18n="labelEmail">Project Email</span>
+              <div class="copy-wrap">
+                <strong id="project-email">contact@xingyulaixin.cn</strong>
+                <button type="button" class="copy-btn" id="btn-copy-email" data-i18n="copyBtn">Copy</button>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span data-i18n="labelBuilder">Developer Updates</span>
+              <a href="https://x.com/hesper258" target="_blank" rel="noopener noreferrer">X · @hesper258</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 340 Days (XingyuSteam) · Official Site: xingyulaixin.cn</span>
+      <span data-i18n="footerNote">Independent Steam project in active development · zh-CN / en-US</span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
