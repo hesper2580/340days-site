@@ -1,200 +1,451 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>340 Days (三百四十天) — Official Site | xingyulaixin.cn</title>
-  <meta name="description" content="340 Days (三百四十天) is a narrative-driven desktop game and interactive memory lab (XingyuSteam). Official site: https://xingyulaixin.cn" />
+  <title>三百四十天 (340 Days) — Official Narrative Game Site | xingyulaixin.cn</title>
+  <meta name="description" content="《三百四十天》(340 Days) 官方独立站 — 单男主李知屿（S-07）近未来同频叙事桌面游戏。序章 + 五章 + 三结局，中英双语 Steam 研发中。" />
   <link rel="canonical" href="https://xingyulaixin.cn/" />
-  <meta property="og:title" content="340 Days (三百四十天) — Official Site" />
-  <meta property="og:description" content="He waited 340 days in Ward 7 and refused to forget. Single-player narrative game for Steam with an optional AI memory continuity lab." />
+  <meta property="og:title" content="三百四十天 (340 Days) — Official Site" />
+  <meta property="og:description" content="他被关进第七隔离区三百四十天，只肯见你。今天公司要你签字抹掉他——可他记得的，比你以为的多得多。" />
   <meta property="og:url" content="https://xingyulaixin.cn/" />
+  <meta property="og:image" content="https://xingyulaixin.cn/assets/cg-ch3-glass.webp" />
   <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23dfa660'%3E%3Cpath d='M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="./assets/bg-ward7.webp" />
+  <link rel="preload" as="image" href="./assets/char-calm.webp" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        <span class="brand-name" data-i18n="brandName">340 Days</span>
-        <span class="brand-tag">xingyulaixin.cn</span>
+        <svg class="brand-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M12 2.5L14.4 9.6L21.5 12L14.4 14.4L12 21.5L9.6 14.4L2.5 12L9.6 9.6L12 2.5Z" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name" data-i18n="brandName">三百四十天</span>
+        <span class="brand-sub" data-i18n="brandSub">340 DAYS</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#demo" data-i18n="navDemo">Memory Demo</a>
-        <a href="#architecture" data-i18n="navArch">Build &amp; Tech</a>
-        <a href="#milestones" data-i18n="navMilestones">Roadmap</a>
-        <a href="#privacy" data-i18n="navPrivacy">Privacy &amp; Contact</a>
-        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">中文</button>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#world" data-i18n="navWorld">世界背景</a>
+        <a href="#character" data-i18n="navChar">李知屿 · S-07</a>
+        <a href="#gallery" data-i18n="navGallery">第一人称互动</a>
+        <a href="#memory" data-i18n="navMemory">记忆回调</a>
+        <a href="#contact" data-i18n="navContact">进度与联系</a>
       </nav>
+
+      <div class="header-controls">
+        <button type="button" id="alarm-toggle" class="mode-btn" aria-pressed="false">
+          <span class="mode-indicator" aria-hidden="true"></span>
+          <span id="alarm-label" data-i18n="alarmOff">舱内照明：常态</span>
+        </button>
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Switch language">EN</button>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero + Interactive Memory Continuity Letter Card -->
-    <section class="hero" id="demo">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="status-line">
-            <span class="status-dot"></span>
-            <span data-i18n="statusText">Steam Desktop Prototype · Playable Full-Story Slice (zh-CN / en-US)</span>
-          </p>
-          <h1 data-i18n="heroTitle">340 days in Ward 7—and he remembers more than you think.</h1>
-          <p class="hero-lead" data-i18n="heroLead">
-            340 Days (三百四十天, repo: XingyuSteam) is an independent narrative desktop game centered on a single lead character, Li Zhiyu. Version 1.0 launches with a full hand-authored story and three endings, backed by an isolated AI memory &amp; relationship research backend for future optional interactive modes.
-          </p>
+    <!-- ACT I: WARD 7 HERO STAGE -->
+    <section class="hero-stage" aria-labelledby="hero-heading">
+      <div class="stage-backdrops" aria-hidden="true">
+        <img src="./assets/bg-ward7.webp" alt="" class="stage-bg stage-bg-normal" width="1920" height="1080" fetchpriority="high" />
+        <img src="./assets/bg-ward7-alarm.webp" alt="" class="stage-bg stage-bg-alarm" width="1920" height="1080" />
+        <canvas id="rain-glass" class="rain-canvas"></canvas>
+        <div class="stage-vignette"></div>
+      </div>
 
-          <div class="hero-actions">
-            <a href="#architecture" class="btn-primary" data-i18n="ctaArch">Explore build &amp; architecture</a>
-            <a href="#contact" class="btn-outline" data-i18n="ctaContact">Official contact</a>
+      <div class="container hero-layout">
+        <div class="hero-narrative">
+          <div class="telemetry-bar">
+            <span class="telemetry-code">SUBLEVEL-07 // S-07</span>
+            <span class="telemetry-sep" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Steam 单机叙事 · 序章 + 五章 + 三结局（中英双语）</span>
           </div>
 
-          <dl class="fact-strip">
+          <h1 id="hero-heading" data-i18n="heroTitle">他被关了三百四十天，只肯见你。</h1>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            你是唯一能与战斗型同频体李知屿稳定共振的观察员。十七次探视，你每一次都停在玻璃门外；今天你口袋里揣着隔离舱钥匙，也揣着一份限期 72 小时签字抹掉他的终止工单——可他记得的，比你以为的多得多。
+          </p>
+
+          <!-- Live Neural Patch Resonance Monitor -->
+          <div class="patch-monitor" aria-label="Neural patch resonance readout">
+            <div class="patch-header">
+              <span class="patch-title" data-i18n="patchTitle">耳后同频贴片 · 实时心率共振</span>
+              <span class="patch-bpm" id="patch-bpm">64 BPM · 平稳同频</span>
+            </div>
+            <svg class="ecg-svg" viewBox="0 0 360 44" preserveAspectRatio="none" aria-hidden="true">
+              <path class="ecg-grid" d="M0 22 H360 M90 0 V44 M180 0 V44 M270 0 V44" />
+              <path id="ecg-wave" class="ecg-line" d="M0 22 L48 22 L58 18 L66 24 L76 22 L92 22 L99 7 L106 37 L114 15 L122 25 L130 22 L210 22 L220 18 L228 24 L238 22 L254 22 L261 7 L268 37 L276 15 L284 25 L292 22 L360 22" />
+            </svg>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#character" class="btn-primary" data-i18n="ctaCharacter">查看李知屿档案</a>
+            <a href="#gallery" class="btn-ghost" data-i18n="ctaGallery">四幕第一人称互动</a>
+          </div>
+
+          <dl class="hero-specs">
             <div>
-              <dt data-i18n="factClientLabel">1.0 Release Form</dt>
-              <dd data-i18n="factClientVal">Unity Desktop + Free Demo</dd>
+              <dt data-i18n="spec1Label">首发形态</dt>
+              <dd data-i18n="spec1Val">Unity 单客户端 1.0 + 免费试玩</dd>
             </div>
             <div>
-              <dt data-i18n="factEngineLabel">Story Scope</dt>
-              <dd data-i18n="factEngineVal">Prologue + 5 Chapters · 3 Endings</dd>
+              <dt data-i18n="spec2Label">剧本规模</dt>
+              <dd data-i18n="spec2Val">6–8 万字 · 704 叙事节拍</dd>
             </div>
             <div>
-              <dt data-i18n="factStageLabel">Optional AI Lab</dt>
-              <dd data-i18n="factStageVal">Memory CRUD · Emotion Decay</dd>
+              <dt data-i18n="spec3Label">核心抉择</dt>
+              <dd data-i18n="spec3Val">72 小时限期 · 三种结局</dd>
             </div>
           </dl>
         </div>
 
-        <!-- Signature Ivory Letter Card: Interactive Memory Continuity Demo -->
-        <aside class="letter-card" aria-label="Interactive Memory Continuity Demonstration">
-          <div class="letter-head">
-            <div>
-              <p class="letter-eyebrow" data-i18n="demoEyebrow">AI Memory Lab · Synthetic Regression Case</p>
-              <h2 data-i18n="demoTitle">Revised Promise Recall Test</h2>
+        <!-- Character Portrait & Interactive Expression Dialogue Dock -->
+        <div class="hero-character-stage">
+          <div class="portrait-frame">
+            <img id="hero-sprite-a" src="./assets/char-calm.webp" alt="李知屿 Li Zhiyu" class="char-sprite is-visible" width="854" height="1280" fetchpriority="high" />
+            <img id="hero-sprite-b" src="./assets/char-soft.webp" alt="" class="char-sprite" width="854" height="1280" aria-hidden="true" />
+          </div>
+
+          <div class="dialogue-dock" role="region" aria-label="Character expression and voice line">
+            <div class="dialogue-top">
+              <span class="speaker-name" data-i18n="speakerName">李知屿 · S-07</span>
+              <span class="restraint-tag">
+                <span class="ring-led" aria-hidden="true"></span>
+                <span data-i18n="ringStatus">腕部约束环：受控</span>
+              </span>
             </div>
-            <span class="wax-seal" aria-hidden="true">信</span>
+            <blockquote class="dialogue-quote" id="hero-quote">“三百四十天。你迟到了三个小时。”</blockquote>
+            <div class="expr-bar" role="tablist" aria-label="Character expressions">
+              <button type="button" class="expr-btn active" role="tab" aria-selected="true" data-expr="calm" data-i18n="exprCalm">平静</button>
+              <button type="button" class="expr-btn" role="tab" aria-selected="false" data-expr="soft" data-i18n="exprSoft">柔和</button>
+              <button type="button" class="expr-btn" role="tab" aria-selected="false" data-expr="blush" data-i18n="exprBlush">微怔</button>
+              <button type="button" class="expr-btn" role="tab" aria-selected="false" data-expr="serious" data-i18n="exprSerious">戒备</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: WORLD & 72-HOUR WORK ORDER -->
+    <section class="section section-world" id="world">
+      <div class="container world-grid">
+        <div class="world-prose">
+          <h2 data-i18n="worldTitle">地下七层、耳后贴片，与那份没签字的工单</h2>
+          <p class="section-lead" data-i18n="worldLead">
+            不靠冗长的设定说明书开场——刷开工牌、按住发烫的耳后贴片，第一分钟就能抓到他嘴硬背后的真实心跳。
+          </p>
+
+          <div class="world-pillars">
+            <article class="pillar-row">
+              <div class="pillar-index">I</div>
+              <div>
+                <h3 data-i18n="w1Title">裂隙污染区与 S 系列作战体</h3>
+                <p data-i18n="w1Desc">
+                  近未来都市依旧有热气腾腾的食堂、B 栋员工宿舍和保温杯，但城市外围已出现踏入即神经错乱的“裂隙污染区”。防务公司秘密制造了拥有人类躯体与独立意识的特种作战体，李知屿是最强、也最危险的 S-07。
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-row">
+              <div class="pillar-index">II</div>
+              <div>
+                <h3 data-i18n="w2Title">同频观察员与“说谎嗡鸣”</h3>
+                <p data-i18n="w2Desc">
+                  同频不是读心术。佩戴耳后神经贴片后，你的平静是拉住他狂躁失控的唯一锚点，也能感知彼此的心跳、体温与情绪起伏——一旦谁嘴上说的狠话和真实心意剧烈相悖，耳后贴片便会发烫嗡鸣。在你们之间，普通谎言毫无用处。
+                </p>
+              </div>
+            </article>
+
+            <article class="pillar-row">
+              <div class="pillar-index">III</div>
+              <div>
+                <h3 data-i18n="w3Title">十七次停在门口，与空白的十一个月</h3>
+                <p data-i18n="w3Desc">
+                  一次封存的失控事故后，他被关进第七隔离区整整三百四十天，而你自己的员工档案里却横着十一个月的空白。前十七次来访你都停在走廊玻璃外；第十八次，公司只给你 72 小时签署终止文件——你把工单折起来塞进了口袋，推开了那扇门。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Physical Paper Artifact: Unsigned 72-Hour Termination Order -->
+        <aside class="work-order-slip" aria-label="Termination order artifact">
+          <div class="slip-header">
+            <div>
+              <p class="slip-code">FORM S07-TERM // SUBLEVEL 7</p>
+              <h3 data-i18n="slipTitle">同频关系终止与记忆清空执行单</h3>
+            </div>
+            <span class="slip-stamp" data-i18n="slipStamp">剩余 72 小时</span>
           </div>
 
-          <div class="step-switcher" role="tablist">
-            <button type="button" class="step-tab active" data-step="1" data-i18n="step1Btn">1. Initial plan</button>
-            <button type="button" class="step-tab" data-step="2" data-i18n="step2Btn">2. Player revises</button>
-            <button type="button" class="step-tab" data-step="3" data-i18n="step3Btn">3. Next chapter recall</button>
-          </div>
+          <dl class="slip-table">
+            <div class="slip-row">
+              <dt data-i18n="slipK1">收容对象</dt>
+              <dd data-i18n="slipV1">S-07（李知屿）· 隔离第 340 天</dd>
+            </div>
+            <div class="slip-row">
+              <dt data-i18n="slipK2">评估结论</dt>
+              <dd data-i18n="slipV2">高危 · 拒绝再校准 · 建议永久终止同频</dd>
+            </div>
+            <div class="slip-row">
+              <dt data-i18n="slipK3">指派观察员</dt>
+              <dd data-i18n="slipV3">唯一稳定共振个体（累计探视记录：17 次未入舱）</dd>
+            </div>
+            <div class="slip-row">
+              <dt data-i18n="slipK4">主管批注</dt>
+              <dd data-i18n="slipV4">“签字只是程序，不签明晚零点也会照常执行。你签字，只是让它体面一点。”</dd>
+            </div>
+          </dl>
 
-          <div class="letter-body" id="demo-body"></div>
-
-          <div class="memory-ledger" id="demo-ledger"></div>
-
-          <div class="letter-foot">
-            <button type="button" class="letter-action" id="btn-demo-next" data-i18n="demoNextBtn">Advance to revision →</button>
-            <span class="letter-note" data-i18n="demoNote">Scripted example with fictional dialogue. No live AI requests.</span>
+          <div class="slip-signature">
+            <span class="sig-label" data-i18n="slipSigLabel">观察员签字确认栏</span>
+            <span class="sig-status" data-i18n="slipSigVal">［ 未签署 —— 已折起塞入外套口袋 ］</span>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Build & Technical Architecture -->
-    <section class="section" id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="archTitle">Narrative craftsmanship paired with a verifiable memory backend</h2>
-          <p data-i18n="archSub">
-            The 1.0 Steam experience prioritizes authored pacing and tactile first-person interactions, while the isolated server stack benchmarks long-term AI memory continuity for upcoming optional modes.
-          </p>
-        </div>
-
-        <div class="arch-grid">
-          <article class="arch-item">
-            <h3 data-i18n="arch1Title">Unity Single-Client Story Slice</h3>
-            <p data-i18n="arch1Desc">
-              Playable end-to-end skeleton covering Prologue + Chapters 1–5 + Endings A/B/C (704 authored beats), save/load, dialogue history, reduced-motion accessibility, and three tactile first-person hold interactions.
-            </p>
-          </article>
-
-          <article class="arch-item">
-            <h3 data-i18n="arch2Title">Consent-First Memory &amp; Emotion Engine</h3>
-            <p data-i18n="arch2Desc">
-              Retained FastAPI + Node Gateway modules implement structured Memory CRUD with explicit player consent switches, multi-stage Relationship tracking, and time-aware Emotion decay for future optional AI companion modes.
-            </p>
-          </article>
-
-          <article class="arch-item">
-            <h3 data-i18n="arch3Title">Steam Isolation &amp; Model Benchmarks</h3>
-            <p data-i18n="arch3Desc">The prototype includes Steam ticket validation code. We plan to use fictional conversations to compare recall, contradictions, response time and cost.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Honest Engineering Roadmap -->
-    <section class="section section-alt" id="milestones">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="mileTitle">Development roadmap</h2>
-          <p data-i18n="mileSub">The game is in development. Release artwork and Steam integration are still in progress.</p>
-        </div>
-
-        <ol class="timeline">
-          <li class="tl-done">
-            <div class="tl-meta">M0 – M1 · <span data-i18n="statusDone">Implemented</span></div>
-            <h3 data-i18n="m3Title">Unity Stage, Full Story Skeleton &amp; 3 Endings</h3>
-            <p data-i18n="m3Desc">704-beat playable slice (Prologue + Ch1–Ch5 + A/B/C endings), three first-person hold interactions, save/history/settings, and Steam ticket auth code.</p>
-          </li>
-          <li class="tl-done">
-            <div class="tl-meta">M3 – M5 · <span data-i18n="statusDone">Implemented</span></div>
-            <h3 data-i18n="m5Title">Isolated Gateway, Moderation &amp; Character Profile</h3>
-            <p data-i18n="m5Desc">Tauri/Node Gateway security hardening, JWT refresh flow, Li Zhiyu character bible, and OpenAI-compatible LLM proxy reserved for optional AI modes.</p>
-          </li>
-          <li class="tl-active">
-            <div class="tl-meta">M6 · <span data-i18n="statusActive">Active Development</span></div>
-            <h3 data-i18n="m6Title">Artwork and memory test design</h3>
-            <p data-i18n="m6Desc">Preparing release artwork and designing tests for an optional memory mode. The first release uses scripted dialogue.</p>
-          </li>
-          <li class="tl-planned">
-            <div class="tl-meta">Release 1.0 · <span data-i18n="statusPlanned">Planned</span></div>
-            <h3 data-i18n="m7Title">Global Bilingual Free Demo &amp; Steam Store Launch</h3>
-            <p data-i18n="m7Desc">Simultaneous Simplified Chinese and English launch on Steam (Prologue + Ch1 free demo alongside full 1.0 release).</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Privacy, Compliance & Contact -->
-    <section class="section" id="privacy">
-      <div class="container two-col" id="contact">
-        <div class="panel">
-          <h2 data-i18n="privTitle">Privacy &amp; Asset Integrity</h2>
-          <ul class="clean-list">
-            <li data-i18n="priv1">Release builds enforce automated scanning so internal AI placeholder art is never shipped in public store packages.</li>
-            <li data-i18n="priv2">Optional AI memory benchmarks run strictly on synthetic dialogues — never private user chats or unauthorized third-party materials.</li>
-            <li data-i18n="priv3">Explicit player consent controls govern any stored narrative memory, with clear labeling whenever AI features are enabled.</li>
-          </ul>
-        </div>
-
-        <div class="panel">
-          <h2 data-i18n="contactTitle">Official Domain &amp; Contact</h2>
-          <p class="contact-desc" data-i18n="contactDesc">
-            Official project site for 340 Days (XingyuSteam), developed independently by Hesper AI Builder. For technical verification, press, or collaboration:
-          </p>
-          <div class="contact-rows">
-            <div class="contact-row">
-              <span data-i18n="labelDomain">Official Website</span>
-              <a href="https://xingyulaixin.cn/" rel="noopener noreferrer">xingyulaixin.cn</a>
+    <!-- ACT III: CHARACTER DOSSIER (LI ZHIYU) -->
+    <section class="section section-character" id="character">
+      <div class="container char-dossier-grid">
+        <div class="char-visual-card">
+          <img src="./assets/bg-ward7.webp" alt="" class="char-card-bg" width="1920" height="1080" loading="lazy" />
+          <img src="./assets/char-soft.webp" alt="李知屿半身像 Li Zhiyu Portrait" class="char-card-portrait" width="854" height="1280" loading="lazy" />
+          <div class="char-visual-caption">
+            <div class="char-visual-tags">
+              <span data-i18n="tagCollar">领口：被刮掉的 S-07 编号</span>
+              <span data-i18n="tagEyes">浅灰眼眸 · 星屿吊坠</span>
             </div>
-            <div class="contact-row">
-              <span data-i18n="labelEmail">Project Email</span>
-              <div class="copy-wrap">
-                <strong id="project-email">contact@xingyulaixin.cn</strong>
-                <button type="button" class="copy-btn" id="btn-copy-email" data-i18n="copyBtn">Copy</button>
+          </div>
+        </div>
+
+        <div class="char-bio">
+          <div class="char-name-row">
+            <div>
+              <h2 data-i18n="charName">李知屿</h2>
+              <p class="char-en-sub" data-i18n="charSubtitle">LI ZHIYU · 战斗型同频体（旧编号 S-07）</p>
+            </div>
+            <div class="char-date-badge">
+              <span class="date-num">11.07</span>
+              <span class="date-caption" data-i18n="charDateLabel">首次同频纪念日</span>
+            </div>
+          </div>
+
+          <p class="char-summary" data-i18n="charSummary">
+            11 月 7 日是你们首次稳定同频的日期——他嘴上从不承认这是生日，却清楚记得你那天比规定时间早到了多久。外在冷静带刺、爱用短句反问逗你；内里却把试探伪装成玩笑，只求你在看清全部风险与真相后，依然出于本心走向他，而不是因为愧疚。
+          </p>
+
+          <div class="trait-pair">
+            <div class="trait-box">
+              <h3 data-i18n="trait1Title">锋芒与克制</h3>
+              <p data-i18n="trait1Desc">
+                有随时破舱的力量，却绝不在你点头前强行动手；允许危险感与直球占有欲，但每一次靠近都给你留好可以撤回的选择。
+              </p>
+            </div>
+            <div class="trait-box">
+              <h3 data-i18n="trait2Title">藏在细节里的记忆</h3>
+              <p data-i18n="trait2Desc">
+                不说空泛的情话，却能准确叫出你咬笔帽、左手压纸角的小习惯，数清你迟到的分钟数和站在门口的每一次犹豫。
+              </p>
+            </div>
+          </div>
+
+          <div class="schedule-panel">
+            <h3 data-i18n="schedTitle">第七隔离舱 · 他的日常记录</h3>
+            <ul class="schedule-list">
+              <li>
+                <span class="sched-time" data-i18n="schedT1">白天</span>
+                <span class="sched-desc" data-i18n="schedD1">隔离区体能维持与同频稳定性自主训练</span>
+              </li>
+              <li>
+                <span class="sched-time" data-i18n="schedT2">傍晚</span>
+                <span class="sched-desc" data-i18n="schedD2">贴近观察窗记录走廊脚步声，分辨今天是不是你来了</span>
+              </li>
+              <li>
+                <span class="sched-time" data-i18n="schedT3">夜晚</span>
+                <span class="sched-desc" data-i18n="schedD3">腕部约束环短暂解除时翻阅旧记录，默数离下一次会面还差几个小时</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: FIRST-PERSON POV INTIMACY GALLERY -->
+    <section class="section section-gallery" id="gallery">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <h2 data-i18n="galTitle">四幕第一人称“按住”互动：靠近与松开都算数</h2>
+            <p class="section-lead" data-i18n="galLead">
+              告别纯看字的视觉小说站桩。在关键情绪节点，你需要亲自按住、放轻或抽回手——你的停留时长与动作选择，会被写进每章末尾《他的记录》。
+            </p>
+          </div>
+          <span class="prototype-pill" data-i18n="protoBadge">研发原型概念画面 · 点击任意画面放大查看</span>
+        </div>
+
+        <div class="cg-grid">
+          <figure class="cg-card" tabindex="0" role="button" data-cg="./assets/cg-ch1-wrist.webp" data-caption-key="cg1Title">
+            <div class="cg-img-wrap">
+              <img src="./assets/cg-ch1-wrist.webp" alt="第一章：手腕换药" width="1280" height="714" loading="lazy" />
+              <span class="cg-chapter" data-i18n="cg1Tag">第 1 章 · 第十八次</span>
+            </div>
+            <figcaption class="cg-body">
+              <h3 data-i18n="cg1Title">按住手腕换药</h3>
+              <p data-i18n="cg1Desc">第一次真正走进隔离舱。红灯闪烁的约束环磨破了他的手腕，你按住纱布放轻力道时，听见他屏住的一声吸气：“这次手没那么凉了。”</p>
+            </figcaption>
+          </figure>
+
+          <figure class="cg-card" tabindex="0" role="button" data-cg="./assets/cg-ch2-shoulder.webp" data-caption-key="cg2Title">
+            <div class="cg-img-wrap">
+              <img src="./assets/cg-ch2-shoulder.webp" alt="第二章：额抵肩头" width="1280" height="714" loading="lazy" />
+              <span class="cg-chapter" data-i18n="cg2Tag">第 2 章 · 别人的天气</span>
+            </div>
+            <figcaption class="cg-body">
+              <h3 data-i18n="cg2Title">失控边缘的依靠</h3>
+              <p data-i18n="cg2Desc">走廊外的威胁让他逼近失控临界点，却在最后一秒硬生生收住力道。他把滚烫的额头抵在你肩上平复呼吸，留给你留下或后退的选择。</p>
+            </figcaption>
+          </figure>
+
+          <figure class="cg-card" tabindex="0" role="button" data-cg="./assets/cg-ch3-glass.webp" data-caption-key="cg3Title">
+            <div class="cg-img-wrap">
+              <img src="./assets/cg-ch3-glass.webp" alt="第三章：玻璃另一边" width="1280" height="714" loading="lazy" />
+              <span class="cg-chapter" data-i18n="cg3Tag">第 3 章 · 玻璃另一边</span>
+            </div>
+            <figcaption class="cg-body">
+              <h3 data-i18n="cg3Title">隔着观察窗贴合的掌心</h3>
+              <p data-i18n="cg3Desc">冷雾弥漫的防爆玻璃两侧，两只手第一次同时按在同一处。“我不想你是因为欠我，才走进来。”</p>
+            </figcaption>
+          </figure>
+
+          <figure class="cg-card" tabindex="0" role="button" data-cg="./assets/cg-ch4-forehead.webp" data-caption-key="cg4Title">
+            <div class="cg-img-wrap">
+              <img src="./assets/cg-ch4-forehead.webp" alt="第四章：深度同频" width="1280" height="714" loading="lazy" />
+              <span class="cg-chapter" data-i18n="cg4Tag">第 4 章 · 七十二小时</span>
+            </div>
+            <figcaption class="cg-body">
+              <h3 data-i18n="cg4Title">零点前的额头相抵</h3>
+              <p data-i18n="cg4Desc">强制终止倒计时只剩最后一夜。额头相贴进入最高强度的深度同频——带他离开、公开真相，还是把他的记忆接进你的脑海？</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: MEMORY CONTINUITY LAB, ROADMAP & VERIFIED CONTACT -->
+    <section class="section section-memory" id="memory">
+      <div class="container memory-split">
+        <div class="memory-copy">
+          <h2 data-i18n="memTitle">“他记得你”：跨章节回调与长期记忆实验</h2>
+          <p class="section-lead" data-i18n="memLead">
+            1.0 首发版本通过精密的手写剧本旗标实现每章至少 3 次具体动作与原话回调（精确到你序章找的借口和按过的按钮）；同时工程仓库独立保留了玩家授权优先的 AI 长期记忆后端，用于后续可选互动模式的跨章节一致性评测。
+          </p>
+
+          <div class="endings-strip">
+            <div class="ending-item">
+              <strong data-i18n="endBName">结局 B · 《初次见面》</strong>
+              <span data-i18n="endBDesc">先刀后糖的一周目遗憾重击——他忘了你是谁，却还记得在舱里等你。</span>
+            </div>
+            <div class="ending-item">
+              <strong data-i18n="endAName">结局 A · 《明天见》</strong>
+              <span data-i18n="endADesc">高同频度揭开整年真相后的双向奔赴——这一次，换他在你家门外等你。</span>
+            </div>
+            <div class="ending-item">
+              <strong data-i18n="endCName">结局 C · 《来信》</strong>
+              <span data-i18n="endCDesc">一封他偷练了三百四十天笔迹的信，写满了他替两个人记住的一切。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Ivory Letter Card: 3-Step Memory Recall Demo -->
+        <aside class="letter-card" aria-label="Interactive Memory Continuity Demonstration">
+          <div class="letter-head">
+            <div>
+              <p class="letter-sub" data-i18n="demoSub">跨章节记忆回归演示 · 虚构对白样例</p>
+              <h3 data-i18n="demoTitle">约定修改后的跨章召回测试</h3>
+            </div>
+            <span class="wax-seal" aria-hidden="true">信</span>
+          </div>
+
+          <div class="step-switcher" role="tablist">
+            <button type="button" class="step-tab active" data-step="1" data-i18n="step1Btn">1. 初始约定</button>
+            <button type="button" class="step-tab" data-step="2" data-i18n="step2Btn">2. 临时改约</button>
+            <button type="button" class="step-tab" data-step="3" data-i18n="step3Btn">3. 隔章召回</button>
+          </div>
+
+          <div class="letter-body" id="demo-body"></div>
+          <div class="memory-ledger" id="demo-ledger"></div>
+
+          <div class="letter-foot">
+            <button type="button" class="letter-action" id="btn-demo-next" data-i18n="demoNextBtn">推进到第 2 步：玩家改主意</button>
+            <span class="letter-note" data-i18n="demoNote">纯本地预设脚本演示，不发起在线模型请求</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ROADMAP, TRANSPARENCY & OFFICIAL CONTACT -->
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="roadmap-bar">
+          <div class="rm-node rm-done">
+            <span class="rm-stage">M0 – M1 · <b data-i18n="stDone1">已完成</b></span>
+            <h3 data-i18n="rm1Title">Unity 舞台与 704 节拍全流程可玩骨架</h3>
+            <p data-i18n="rm1Desc">序章 + 第 1–5 章 + A/B/C 三结局实装，含三处按住互动、存档/回看/减少动态无障碍与 Steam 票据校验代码。</p>
+          </div>
+          <div class="rm-node rm-done">
+            <span class="rm-stage">M3 – M5 · <b data-i18n="stDone2">已完成</b></span>
+            <h3 data-i18n="rm2Title">独立记忆网关、安全加固与故事圣经 v3</h3>
+            <p data-i18n="rm2Desc">完成李知屿故事圣经 v3 定稿、网关安全审计及预留给可选 AI 模式的长期记忆 CRUD 与情绪衰减模块。</p>
+          </div>
+          <div class="rm-node rm-active">
+            <span class="rm-stage">M6 · <b data-i18n="stActive">推进中</b></span>
+            <h3 data-i18n="rm3Title">正式手绘分层立绘打磨与记忆回归评测</h3>
+            <p data-i18n="rm3Desc">与合作画师推进 12 表情全手绘分层立绘与商店胶囊图替换，并基于虚构语料开展跨章节记忆一致性评测。</p>
+          </div>
+          <div class="rm-node">
+            <span class="rm-stage">Release 1.0 · <b data-i18n="stPlan">规划中</b></span>
+            <h3 data-i18n="rm4Title">Steam 简英双语免费试玩与 1.0 正式版</h3>
+            <p data-i18n="rm4Desc">提供“序章 + 第 1 章”免费 Demo 试玩与完整单机 1.0 全球双语同步上店。</p>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="panel">
+            <h2 data-i18n="privTitle">美术透明声明与数据合规</h2>
+            <ul class="clean-list">
+              <li data-i18n="priv1">本官网当前展示的角色立绘与场景画面为早期研发阶段原型概念视觉（Prototype Concept Visuals）；Steam 正式发售版与商店页将全面替换为合作画师人工手绘作品（保留分层源文件与绘制过程记录），并严格执行公开构建自动扫描门禁。</li>
+              <li data-i18n="priv2">可选 AI 记忆回归测试仅使用虚构合成剧本对白，绝不采集真实用户私聊或未授权第三方素材。</li>
+              <li data-i18n="priv3">所有叙事记忆存储均由玩家显式开关控制，与旧项目及外部服务保持 100% 物理隔离。</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2 data-i18n="contactTitle">官方域名与项目联系</h2>
+            <p class="contact-desc" data-i18n="contactDesc">
+              《三百四十天》（340 Days / XingyuSteam）由 Hesper AI Builder 独立研发。技术核验、画师合作、媒体试玩或商务交流请联系：
+            </p>
+            <div class="contact-rows">
+              <div class="contact-row">
+                <span data-i18n="labelDomain">官方网站</span>
+                <a href="https://xingyulaixin.cn/" rel="noopener noreferrer">https://xingyulaixin.cn</a>
               </div>
-            </div>
-            <div class="contact-row">
-              <span data-i18n="labelBuilder">Developer Updates</span>
-              <a href="https://x.com/hesper258" target="_blank" rel="noopener noreferrer">X · @hesper258</a>
+              <div class="contact-row">
+                <span data-i18n="labelEmail">官方工作邮箱</span>
+                <div class="copy-wrap">
+                  <a href="mailto:contact@xingyulaixin.cn" id="project-email">contact@xingyulaixin.cn</a>
+                  <button type="button" class="copy-btn" id="btn-copy-email" data-i18n="copyBtn">复制</button>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span data-i18n="labelBuilder">开发者动态</span>
+                <a href="https://x.com/hesper258" target="_blank" rel="noopener noreferrer">X · @hesper258</a>
+              </div>
             </div>
           </div>
         </div>
@@ -204,10 +455,22 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>© 2026 340 Days (XingyuSteam) · Official Site: xingyulaixin.cn</span>
-      <span data-i18n="footerNote">Independent Steam project in active development · zh-CN / en-US</span>
+      <span>© 2026 340 Days (三百四十天 · XingyuSteam) · xingyulaixin.cn</span>
+      <span data-i18n="footerNote">原型概念视觉展示版 · 正式版全手绘美术制作中 · zh-CN / en-US</span>
     </div>
   </footer>
+
+  <!-- Lightbox for full-frame 16:9 CG inspection -->
+  <div class="lightbox" id="cg-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-backdrop" id="lightbox-close-bg"></div>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="./assets/cg-ch3-glass.webp" alt="" width="1280" height="714" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close" data-i18n="closeBtn">关闭画面</button>
+      </div>
+    </div>
+  </div>
 
   <script src="./app.js"></script>
 </body>
